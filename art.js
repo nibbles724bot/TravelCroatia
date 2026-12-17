@@ -1,0 +1,95 @@
+/* 全部插圖都是手寫 SVG，沒有外部圖片 */
+const INK = '#24364A';
+const HEART = 'M50 88C20 66 6 50 6 31 6 16 17 7 29 7c9 0 17 5 21 13C54 12 62 7 71 7c12 0 23 9 23 24 0 19-14 35-44 57Z';
+
+const heart = (n, done) => `<svg viewBox="0 0 100 96" aria-hidden="true">
+  <path d="${HEART}" fill="#9F1529" transform="translate(0 5)"/><path d="${HEART}" fill="#D7263D"/>
+  ${done ? `<path d="${HEART}" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-dasharray=".1 8.6" transform="translate(7 6.4) scale(.86)"/>
+  <g fill="#FFD04A"><circle cx="24" cy="33" r="3.4"/><circle cx="76" cy="33" r="3.4"/><circle cx="50" cy="72" r="3.4"/></g>
+  <g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M33 60q7 2 13 8M67 60q-7 2-13 8"/></g>` :
+  `<path d="M17 30c0-8 5-13 11-13" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="5" stroke-linecap="round"/>`}
+  <text x="50" y="53" text-anchor="middle" font-size="${done ? 28 : 34}" fill="#fff">${n}</text></svg>`;
+
+/* 點點：打領巾的大麥町。大麥町與領巾都來自克羅埃西亞 */
+const pup = () => `<g stroke="${INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M74 92q18 2 17-16" fill="none" stroke-width="6"/>
+  <path d="M28 106c-4-24 6-42 22-42s26 18 22 42Z" fill="#fff"/>
+  <path d="M42 106V94M58 106V94" fill="none"/>
+  <ellipse cx="50" cy="39" rx="29" ry="26" fill="#fff"/>
+  <path d="M27 20C11 16 5 34 11 52c8 4 14-4 15-14Z" fill="${INK}"/><path d="M73 20c16-4 22 14 16 32-8 4-14-4-15-14Z" fill="${INK}"/>
+  <path d="M36 66q14 7 28 0l2 7q-16 7-32 0Z" fill="#D7263D"/><path d="M47 72l-6 18 10-3 8 4-5-19Z" fill="#D7263D"/></g>
+  <g fill="${INK}"><circle cx="39" cy="38" r="3.6"/><circle cx="61" cy="38" r="3.6"/><ellipse cx="50" cy="47" rx="5" ry="3.6"/>
+  <circle cx="47" cy="20" r="3.2"/><circle cx="57" cy="24" r="2.2"/><circle cx="34" cy="84" r="3.4"/><circle cx="66" cy="82" r="3"/><circle cx="64" cy="95" r="2.4"/><circle cx="36" cy="96" r="2.2"/></g>
+  <path d="M43 53q4 5 7 0 3 5 7 0" fill="none" stroke="${INK}" stroke-width="2.4" stroke-linecap="round"/>
+  <g fill="#F7A6A0"><circle cx="31" cy="47" r="4"/><circle cx="69" cy="47" r="4"/></g>`;
+const pupSvg = () => `<svg viewBox="0 0 100 110" aria-hidden="true">${pup()}</svg>`;
+
+const cloud = (x, y, s = 1) => `<path transform="translate(${x} ${y}) scale(${s})" d="M0 18a10 10 0 0 1 4-19 15 15 0 0 1 28-3 11 11 0 0 1 14 22Z" fill="#fff"/>`;
+const sun = (x, y, r = 18, c = '#FFD04A') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+const tree = (x, y, h = 40, c = '#2F7D5F') => `<path d="M${x} ${y}V${y - h * .3}" stroke="#7A5237" stroke-width="4"/><ellipse cx="${x}" cy="${y - h * .62}" rx="${h * .2}" ry="${h * .42}" fill="${c}"/>`;
+const house = (x, y, w, h, wall, roof = '#D9643A') => {
+  let win = '';
+  for (let j = y - h + 10; j < y - 12; j += 16) for (let i = x + 6; i < x + w - 8; i += 13) win += `<rect x="${i}" y="${j}" width="6" height="8" rx="3" fill="${INK}" opacity=".6"/>`;
+  return `<rect x="${x}" y="${y - h}" width="${w}" height="${h}" fill="${wall}"/><path d="M${x - 3} ${y - h}h${w + 6}l-7-12h${8 - w}Z" fill="${roof}"/>${win}`;
+};
+const sea = (y, c = '#2E9CC0', c2 = '#1F82A8') => {
+  const wave = k => `M0 ${k}${'q10-6 20 0t20 0'.repeat(10)}V180H0Z`;
+  return `<path d="${wave(y)}" fill="${c}"/><path d="${wave(y + 16)}" fill="${c2}"/>`;
+};
+const boat = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M24-4V-46" stroke="${INK}" stroke-width="3"/><path d="M27-44c16 10 20 24 20 34H27Z" fill="#fff"/><path d="M21-36C10-28 5-18 4-10h17Z" fill="#D7263D"/><path d="M-2-4h54L43 10H8Z" fill="#fff" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/></g>`;
+const row = (x, y, list) => list.map(([w, h, c]) => { const s = house(x, y, w, h, c); x += w; return s; }).join('');
+
+const SCENES = {
+  zagreb: () => `<rect width="400" height="180" fill="#BFE3F0"/>${cloud(40, 34)}${cloud(310, 26, .8)}
+    ${row(14, 150, [[40, 60, '#F6CE6B'], [34, 76, '#F3A78B'], [42, 54, '#fff']])}${row(276, 150, [[38, 70, '#A9D3C2'], [40, 56, '#F6CE6B'], [34, 78, '#F3A78B']])}
+    <rect x="156" y="88" width="90" height="62" fill="#FFF8EC"/><path d="M146 90 168 46h66l22 44Z" fill="#E9EEF2"/>
+    ${[0, 1, 2].map(r => Array.from({ length: 4 }, (_, i) => `<path d="M${174 + i * 14 - r * 3} ${54 + r * 11}h7v7h-7Z" fill="${(i + r) % 2 ? '#2F6FB2' : '#D7263D'}"/>`).join('')).join('')}
+    <rect x="236" y="42" width="26" height="108" fill="#fff"/><path d="M233 44q16-12 16-28 0 16 16 28Z" fill="#3E9E7C"/><circle cx="249" cy="60" r="7" fill="#FFD04A"/>
+    <path d="M190 150v-22a11 11 0 0 1 22 0v22Z" fill="#7A5237"/><rect y="148" width="400" height="32" fill="#CBB9A6"/>
+    <g><rect x="46" y="128" width="104" height="34" rx="8" fill="#2F6FB2"/><g fill="#E6F6FB"><rect x="54" y="134" width="18" height="13" rx="3"/><rect x="77" y="134" width="18" height="13" rx="3"/><rect x="100" y="134" width="18" height="13" rx="3"/><rect x="123" y="134" width="18" height="13" rx="3"/></g><g fill="${INK}"><circle cx="68" cy="163" r="6"/><circle cx="128" cy="163" r="6"/></g></g>`,
+  istria: () => `<rect width="400" height="180" fill="#FFE3C2"/>${sun(330, 52, 24, '#FF9F55')}${cloud(40, 40, .9)}
+    <path d="M60 140Q200 34 350 140Z" fill="#8DBB8A"/><rect x="190" y="22" width="22" height="72" fill="#fff"/><path d="M187 24 201-4l14 28Z" fill="#3E9E7C"/><rect x="197" y="34" width="8" height="13" rx="4" fill="${INK}"/>
+    ${row(128, 112, [[34, 34, '#F3A78B'], [34, 42, '#F6CE6B'], [36, 34, '#fff'], [34, 40, '#E77C5B']])}${row(76, 144, [[36, 46, '#F6CE6B'], [32, 60, '#E77C5B'], [38, 48, '#A9D3C2'], [34, 62, '#F3A78B'], [38, 50, '#fff'], [34, 60, '#F6CE6B'], [36, 44, '#E77C5B']])}${sea(142)}${boat(28, 156, .7)}`,
+  plitvice: () => `<rect width="400" height="180" fill="#CDEBDC"/><path d="M0 70Q70 10 150 54T300 40t100 24v116H0Z" fill="#6DB58F"/>
+    ${[18, 50, 120, 160, 214, 262, 320, 356, 386].map((x, i) => tree(x, 82 + (i % 3) * 5, 56, i % 2 ? '#2F7D5F' : '#3E9E7C')).join('')}
+    <path d="M0 84h400v96H0Z" fill="#8FA56F"/><path d="M70 84h260l-12 34H80Z" fill="#5CC7C4"/><path d="M40 118h320l-14 32H52Z" fill="#38B2B5"/><path d="M0 150h400v30H0Z" fill="#2399A6"/>
+    ${[[112, 64, 28, 26], [176, 62, 36, 28], [250, 64, 26, 26], [84, 96, 34, 28], [150, 94, 44, 32], [226, 96, 36, 28], [286, 98, 24, 24], [62, 128, 30, 26], [120, 126, 46, 30], [204, 128, 34, 26], [264, 126, 48, 30]].map(([x, y, w, h]) => `<path d="M${x + 3} ${y}h${w - 6}l3 ${h}h-${w}Z" fill="#fff"/><path d="${[.3, .52, .74].map(k => `M${x + w * k} ${y + 6}v${h - 12}`).join('')}" stroke="#A6E0E4" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="${x + w / 2}" cy="${y + h}" rx="${w / 2 + 5}" ry="4" fill="#E4F8F8"/>`).join('')}
+    <path d="M0 168 130 160l130 8 140-6" stroke="#8A6242" stroke-width="7" fill="none"/>`,
+  zadar: () => `<rect width="400" height="180" fill="#FFC58A"/><path d="M0 60h400v80H0Z" fill="#FFAE7B"/>${sun(280, 122, 34, '#FFE07A')}
+    <path d="M36 140V74a34 22 0 0 1 68 0v66Z" fill="#FFF3DF"/><path d="M50 60V42a20 14 0 0 1 40 0v18Z" fill="#FFF3DF"/><path d="M46 44 70 20l24 24Z" fill="#D9643A"/><g fill="${INK}" opacity=".65"><rect x="50" y="78" width="8" height="18" rx="4"/><rect x="66" y="78" width="8" height="18" rx="4"/><rect x="82" y="78" width="8" height="18" rx="4"/></g>
+    <rect x="118" y="36" width="20" height="104" fill="#fff"/><path d="M115 38 128 12l13 26Z" fill="#D9643A"/>${sea(138, '#D97A6A', '#4A7FA6')}
+    <path d="M0 140h170v10h22v10h22v10h22v10H0Z" fill="#F4EBDD"/><g fill="${INK}"><circle cx="60" cy="156" r="3"/><circle cx="84" cy="156" r="3"/><circle cx="108" cy="156" r="3"/><circle cx="132" cy="156" r="3"/></g>
+    <g fill="#fff"><path d="M200 104v-24l18-5v22a6 5 0 1 1-4-5V82l-10 3v20a6 5 0 1 1-4-1Z"/><path d="M240 76V58h4v20a5 4 0 1 1-4-2Z"/></g>`,
+  krka: () => `<rect width="400" height="180" fill="#C9EAF1"/>${cloud(50, 36)}<path d="M0 90Q90 40 180 82t220-10v110H0Z" fill="#7DBE97"/>
+    ${[16, 46, 78].map(x => tree(x, 104, 56)).join('')}<path d="M100 96h170l20 60H80Z" fill="#fff"/><g stroke="#8ED4DF" stroke-width="5" stroke-linecap="round">${[112, 134, 158, 184, 210, 236, 258].map((x, i) => `<path d="M${x} ${106 + (i % 2) * 8}v${30 - (i % 3) * 5}"/>`).join('')}</g>
+    ${row(296, 120, [[30, 40, '#fff'], [34, 50, '#F6E7CF'], [40, 36, '#F3A78B']])}<path d="M310 72a20 20 0 0 1 40 0Z" fill="#E9EEF2" stroke="#B9C6CF" stroke-width="3"/>${sea(146, '#2D9AA8', '#23808F')}${boat(190, 160, .7)}`,
+  split: () => `<rect width="400" height="180" fill="#BFE3F0"/>${cloud(30, 30)}${cloud(330, 40, .8)}<path d="M250 140q70-80 150-50v60H250Z" fill="#7DBE97"/>
+    <g fill="#FFF3DF"><rect x="182" y="40" width="38" height="100"/><rect x="188" y="18" width="26" height="26"/></g><path d="M184 20 201-8l17 28Z" fill="#D9643A"/><g fill="${INK}" opacity=".6"><rect x="190" y="50" width="9" height="18" rx="4.5"/><rect x="203" y="50" width="9" height="18" rx="4.5"/><rect x="190" y="76" width="9" height="18" rx="4.5"/><rect x="203" y="76" width="9" height="18" rx="4.5"/></g>
+    <rect x="50" y="92" width="290" height="54" fill="#F1DEBF"/><path d="M50 92h290v-8H50Z" fill="#DCC39B"/>${Array.from({ length: 10 }, (_, i) => `<path d="M${62 + i * 28} 132v-20a8 8 0 0 1 16 0v20Z" fill="${INK}" opacity=".5"/>`).join('')}
+    <rect y="144" width="400" height="10" fill="#F9F3E8"/>${[30, 100, 170, 240, 310, 376].map(x => `<path d="M${x} 148V112" stroke="#7A5237" stroke-width="4"/><path d="M${x} 112q-16-10-20 4m20-4q16-10 20 4m-20-4q-8-16-18-10m18 10q8-16 18-10" stroke="#2F7D5F" stroke-width="5" fill="none" stroke-linecap="round"/>`).join('')}${sea(156)}`,
+  islands: () => `<rect width="400" height="180" fill="#CBE9F5"/>${sun(330, 40, 22)}${cloud(70, 30)}
+    <path d="M-20 122Q60 50 170 122Z" fill="#7DBE97"/><path d="M230 122q80-50 190 0Z" fill="#8DBB8A"/>${row(62, 122, [[26, 26, '#fff'], [26, 34, '#F6E7CF'], [26, 26, '#F3A78B']])}${sea(118)}${boat(216, 138, 1.15)}
+    <path d="M0 180v-24q80-20 170 24Z" fill="#8DBB8A"/><g stroke-linecap="round">${[10, 26, 42, 58, 76, 94].map((x, i) => `<path d="M${x} 176v-26" stroke="#2F7D5F" stroke-width="3"/><path d="M${x} ${154 + i % 2 * 3}v-18" stroke="#8E78C2" stroke-width="8"/>`).join('')}</g>`,
+  dubrovnik: () => `<rect width="400" height="180" fill="#BFE3F0"/>${cloud(40, 30)}<path d="M0 100Q140 10 400 70v80H0Z" fill="#9CC59A"/>
+    ${row(86, 122, [[34, 44, '#FFF3DF'], [30, 56, '#fff'], [36, 42, '#F6E7CF'], [32, 58, '#FFF3DF'], [34, 46, '#fff'], [34, 54, '#F6E7CF'], [32, 42, '#fff']])}<rect x="196" y="34" width="18" height="60" fill="#fff"/><path d="M194 36a11 13 0 0 1 22 0Z" fill="#3E9E7C"/>
+    <path d="M56 110h292v48H56Z" fill="#E5D3B3"/><path d="${Array.from({ length: 15 }, (_, i) => `M${58 + i * 20} 112v-10h11v10Z`).join('')}" fill="#E5D3B3"/><path d="M40 158V88h44v70ZM322 158V94h40v64Z" fill="#D6BF98"/><path d="M38 90V78h10v8h9v-8h10v8h9v-8h10v12ZM320 96V84h9v8h8v-8h10v8h8v-8h9v12Z" fill="#D6BF98"/>
+    <g fill="${INK}" opacity=".5"><rect x="58" y="106" width="7" height="15" rx="3"/><rect x="338" y="112" width="7" height="15" rx="3"/><path d="M186 158v-18a12 12 0 0 1 24 0v18Z"/></g>${sea(152)}${boat(270, 166, .6)}`
+};
+const scene = id => `<svg class="scene" viewBox="0 0 400 180" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${SCENES[id]()}</svg>`;
+
+const heroArt = () => `<svg class="hero-art" viewBox="0 0 400 190" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  ${sun(58, 48, 22)}${cloud(250, 30)}${cloud(120, 52, .7)}<path d="M240 134q80-60 190 0Z" fill="#7DBE97"/>${row(296, 130, [[24, 26, '#fff'], [24, 36, '#F6CE6B'], [24, 26, '#F3A78B'], [24, 32, '#fff']])}
+  <path d="M0 130${'q10-6 20 0t20 0'.repeat(10)}V190H0Z" fill="#2E9CC0"/>
+  <g class="bob"><g transform="translate(116 34) scale(1.02)">${pup()}</g><path d="M232 138V62" stroke="${INK}" stroke-width="4"/>
+  <path d="M234 64h46l-9 13 9 13h-46Z" fill="#fff" stroke="${INK}" stroke-width="2"/>${[0, 1].map(r => [0, 1, 2].map(i => (i + r) % 2 ? '' : `<rect x="${236 + i * 11}" y="${66 + r * 11}" width="11" height="11" fill="#D7263D"/>`).join('')).join('')}
+  <path d="M88 124h176l-24 38H112Z" fill="#D7263D" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"/><path d="M100 138h152" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray=".1 11"/></g>
+  <path d="M0 154${'q10-6 20 0t20 0'.repeat(10)}V190H0Z" fill="#1F82A8"/></svg>`;
+
+const ICONS = {
+  trip: '<path d="M12 20.5C5.5 15.8 3 12.6 3 8.9 3 6 5.2 4 7.6 4c1.900 0 3.500 1 4.400 2.700C12.900 5 14.500 4 16.400 4 18.800 4 21 6 21 8.900c0 3.700-2.500 6.900-9 11.600Z"/>',
+  map: '<path d="M3 6.500 9 4l6 2.500L21 4v13.500L15 20l-6-2.500L3 20ZM9 4v13.500M15 6.500V20"/>',
+  prep: '<path d="M5 8h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2ZM8.500 8V5.500a1.500 1.500 0 0 1 1.500-1.500h4a1.500 1.500 0 0 1 1.500 1.500V8M8 12v4M16 12v4"/>',
+  budget: '<circle cx="12" cy="12" r="9"/><path d="M15.500 8.500a4.500 4.500 0 1 0 0 7M7 11h6M7 13.500h5"/>',
+  phrases: '<path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM8 9h8M8 12.500h5"/>'
+};
+const icon = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]}</svg>`;
