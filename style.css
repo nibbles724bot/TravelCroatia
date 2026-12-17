@@ -1,7 +1,7 @@
 :root {
   color-scheme: light;
-  --red: #D7263D; --red-deep: #9F1529; --sea: #1B7599; --sea-deep: #0F4C6B;
-  --sky: #BFE3F0; --foam: #E6F4F8; --ink: #24364A; --soft: #4B6273; --line: #BBD9E4; --lemon: #FFD04A;
+  --red: #CF2F6E; --red-deep: #9C1F50; --sea: #7553A6; --sea-deep: #5B4385;
+  --sky: #FBDCE8; --foam: #FFF4F8; --ink: #4A3550; --soft: #735A77; --line: #F0C4D6; --lemon: #FFDD85;
   --nav: 68px; --safe: env(safe-area-inset-bottom, 0px);
   font-family: Huninn, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
 }
@@ -23,7 +23,7 @@ main:focus { outline: 0; }
 #tabs a { flex: 1; height: var(--nav); display: grid; place-content: center; justify-items: center; gap: 2px; font-size: 13px; line-height: 1.3; color: var(--soft); text-decoration: none; }
 #tabs svg { width: 26px; height: 26px; }
 #tabs a[aria-current] { color: var(--red); }
-#tabs a[aria-current] svg { fill: #FBDDE1; }
+#tabs a[aria-current] svg { fill: #FBD3E2; }
 
 /* 語言切換 */
 .app { position: relative; }
@@ -37,12 +37,12 @@ main:focus { outline: 0; }
 .hero-art { display: block; width: 100%; height: 190px; }
 .bob { animation: bob 4s ease-in-out infinite; }
 @keyframes bob { 50% { transform: translateY(4px); } }
-.dates { background: #1F82A8; color: #fff; padding: 4px 20px 20px; display: flex; justify-content: space-between; align-items: end; gap: 12px; }
+.dates { background: #CDBFF2; color: var(--ink); padding: 4px 20px 20px; display: flex; justify-content: space-between; align-items: end; gap: 12px; }
 .dates label { display: block; font-size: 14px; }
 .dates input { display: block; margin-top: 4px; min-height: 44px; border: 0; border-radius: 12px; padding: 6px 12px; background: #fff; color: var(--ink); }
 .dates p { text-align: right; font-size: 14px; line-height: 1.5; }
 .dates b { font-weight: 400; font-size: 22px; display: block; }
-.notice { margin: 16px 16px 0; padding: 12px 16px; background: #FFF0C2; border-radius: 14px; font-size: 15px; }
+.notice { margin: 16px 16px 0; padding: 12px 16px; background: #FFEFC4; border-radius: 14px; font-size: 15px; }
 .next { display: flex; align-items: center; gap: 12px; width: calc(100% - 32px); margin: 16px 16px 4px; padding: 8px 16px 8px 8px; text-align: left; background: #fff; border-radius: 20px; }
 .next svg { width: 62px; flex: none; }
 .next small { display: block; font-size: 14px; color: var(--soft); }
@@ -72,7 +72,7 @@ main:focus { outline: 0; }
 .page-head { padding: calc(26px + env(safe-area-inset-top, 0px)) 20px 14px; }
 .page-head h1 { font-size: 29px; line-height: 1.3; }
 .page-head p { color: var(--soft); margin-top: 4px; }
-.map { display: block; width: 100%; background: var(--sky); }
+.map { display: block; width: 100%; background: #DDE4FB; }
 .map text { font-size: 12.5px; fill: var(--ink); paint-order: stroke; stroke: #fff; stroke-width: 3.5px; stroke-linejoin: round; }
 .map .pin { cursor: pointer; }
 .map .pin:focus-visible { outline: none; }
@@ -98,7 +98,7 @@ main:focus { outline: 0; }
 .check input:checked + span { color: var(--soft); text-decoration: line-through; }
 .check input:checked + span small { display: none; }
 
-.total { margin: 0 16px 10px; padding: 18px 20px; background: var(--sea-deep); color: #fff; border-radius: 24px; }
+.total { margin: 0 16px 10px; padding: 18px 20px; background: #FBCFE0; color: var(--ink); border-radius: 24px; }
 .total b { font-weight: 400; font-size: 38px; line-height: 1.2; display: block; font-variant-numeric: tabular-nums; }
 .total label { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 15px; }
 .total input { width: 78px; min-height: 44px; border: 0; border-radius: 12px; padding: 4px 10px; background: #fff; color: var(--ink); }
@@ -122,7 +122,7 @@ main:focus { outline: 0; }
 /* 單日頁 */
 dialog { border: 0; padding: 0; margin: auto auto 0; width: 100%; max-width: 480px; height: calc(100dvh - 28px); max-height: none; background: #fff; color: var(--ink); border-radius: 28px 28px 0 0; overflow: hidden; }
 dialog[open] { display: flex; flex-direction: column; animation: up .28s cubic-bezier(.2, .8, .3, 1); }
-dialog::backdrop { background: #0F4C6B99; }
+dialog::backdrop { background: #5B438599; }
 @keyframes up { from { transform: translateY(100%); } }
 .scroll { flex: 1; overflow-y: auto; overscroll-behavior: contain; }
 .scroll .scene { display: block; width: 100%; height: 170px; }

@@ -71,16 +71,16 @@ const PAGES = {
     const r = REGIONS.find(x => x.id === state.pin);
     const pins = REGIONS.map(x => { const [a, b] = x.map, l = x.label === 'l';
       return `<g class="pin" role="button" tabindex="0" data-pin="${x.id}" aria-pressed="${x.id === state.pin}" aria-label="${T(x.name)}${L(`，第 ${x.days[0]} 天起`, `, from day ${x.days[0]}`)}">
-        <circle cx="${a}" cy="${b}" r="17" fill="transparent"/><circle class="ring" cx="${a}" cy="${b}" r="13" fill="#FFD04A"/>
-        <g transform="translate(${a - 9} ${b - 8.500}) scale(.18)"><path d="${HEART}" fill="#D7263D" stroke="#fff" stroke-width="9"/></g>
+        <circle cx="${a}" cy="${b}" r="17" fill="transparent"/><circle class="ring" cx="${a}" cy="${b}" r="13" fill="#FFDD85"/>
+        <g transform="translate(${a - 9} ${b - 8.500}) scale(.18)"><path d="${HEART}" fill="#EC5C92" stroke="#fff" stroke-width="9"/></g>
         <text x="${a + (l ? -14 : 14)}" y="${b + 4}" text-anchor="${l ? 'end' : 'start'}">${T(x.pin || x.name)}</text></g>`; }).join('');
     return `<header class="page-head">${langBtn()}<h1>${L('從北邊一路玩到海的盡頭', 'The route, north to south')}</h1><p>${L('點地圖上的愛心，看那一站的行程。', 'Tap a heart to see the days at that stop.')}</p></header>
       <svg class="map" viewBox="-4 0 384 340" role="group" aria-label="${L('克羅埃西亞路線圖', 'Croatia route map')}">
-        <path d="${CROATIA_PATH}" fill="#A8D5A2" stroke="#fff" stroke-width="1.500" stroke-linejoin="round"/>
-        <path d="${line(P.zagreb, [78, 108], P.istria)}M${P.istria.join(' ')}L78 108L124 105L${P.plitvice.join(' ')}L${P.zadar.join(' ')}L${P.krka.join(' ')}L${P.split.join(' ')}" fill="none" stroke="#24364A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-        <path d="${line(P.split, P.islands, kor, [250, 311], P.dubrovnik)}" fill="none" stroke="#1B7599" stroke-width="3.500" stroke-linecap="round" stroke-dasharray=".1 7"/>
-        <circle cx="${kor[0]}" cy="${kor[1]}" r="4.500" fill="#D7263D" stroke="#fff" stroke-width="2"/><text x="229" y="292">${T('科爾丘拉')}</text>${pins}</svg>
-      <div class="legend"><span><svg viewBox="0 0 34 8"><path d="M2 4h30" stroke="#24364A" stroke-width="4" stroke-linecap="round"/></svg>${L('開車', 'Drive')}</span><span><svg viewBox="0 0 34 8"><path d="M3 4h30" stroke="#1B7599" stroke-width="5" stroke-linecap="round" stroke-dasharray=".1 9"/></svg>${L('搭船', 'Boat')}</span></div>
+        <path d="${CROATIA_PATH}" fill="#F9C4D6" stroke="#fff" stroke-width="1.500" stroke-linejoin="round"/>
+        <path d="${line(P.zagreb, [78, 108], P.istria)}M${P.istria.join(' ')}L78 108L124 105L${P.plitvice.join(' ')}L${P.zadar.join(' ')}L${P.krka.join(' ')}L${P.split.join(' ')}" fill="none" stroke="#4A3550" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="${line(P.split, P.islands, kor, [250, 311], P.dubrovnik)}" fill="none" stroke="#7553A6" stroke-width="3.500" stroke-linecap="round" stroke-dasharray=".1 7"/>
+        <circle cx="${kor[0]}" cy="${kor[1]}" r="4.500" fill="#EC5C92" stroke="#fff" stroke-width="2"/><text x="229" y="292">${T('科爾丘拉')}</text>${pins}</svg>
+      <div class="legend"><span><svg viewBox="0 0 34 8"><path d="M2 4h30" stroke="#4A3550" stroke-width="4" stroke-linecap="round"/></svg>${L('開車', 'Drive')}</span><span><svg viewBox="0 0 34 8"><path d="M3 4h30" stroke="#7553A6" stroke-width="5" stroke-linecap="round" stroke-dasharray=".1 9"/></svg>${L('搭船', 'Boat')}</span></div>
       <section class="map-card"><h2>${T(r.name)}</h2><p>${T(r.line)}</p><div class="day-links">${r.days.map(n => `<button data-day="${n}">${heart(n, state.done.includes(n))}<span>${T(DAYS[n - 1].title)}</span></button>`).join('')}</div></section>`;
   },
   prep() {

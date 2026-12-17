@@ -2,14 +2,14 @@
 const DEFAULT_START = '2027-09-04';
 
 const REGIONS = [
-  { id: 'zagreb', name: '札格雷布', hr: 'Zagreb', days: [1, 2], color: '#F2B632', line: '電車、市場和滿街的糖霜愛心', map: [156.4, 70.1], label: 'r' },
-  { id: 'istria', name: '伊斯特拉半島', hr: 'Istra', days: [3, 4, 5, 6], color: '#E77C5B', line: '彩色港口、山城與松露', map: [24.8, 127.5], label: 'r', pin: '羅維尼' },
-  { id: 'plitvice', name: '十六湖', hr: 'Plitvička jezera', days: [7, 8], color: '#3E9E7C', line: '湖水一階一階往下流', map: [136.1, 143.3], label: 'r' },
-  { id: 'zadar', name: '扎達爾', hr: 'Zadar', days: [9, 10], color: '#EE8A3C', line: '海浪會彈琴的城市', map: [114.2, 203.1], label: 'l' },
-  { id: 'krka', name: '克爾卡與希貝尼克', hr: 'Krka i Šibenik', days: [11], color: '#2D9AA8', line: '搭船去看瀑布，睡在石頭城', map: [151.3, 233.4], label: 'l', pin: '希貝尼克' },
-  { id: 'split', name: '斯普利特', hr: 'Split', days: [12, 13], color: '#4C7FC4', line: '住進羅馬皇帝的退休宅', map: [182.3, 251.3], label: 'r' },
-  { id: 'islands', name: '赫瓦爾與科爾丘拉', hr: 'Hvar i Korčula', days: [14, 15, 16, 17], color: '#8E78C2', line: '跳島、薰衣草與藍洞', map: [182.3, 277.8], label: 'l', pin: '赫瓦爾' },
-  { id: 'dubrovnik', name: '杜布羅夫尼克', hr: 'Dubrovnik', days: [18, 19, 20, 21], color: '#D9643A', line: '最後一站，繞城牆走一圈', map: [276.2, 319.6], label: 'l' }
+  { id: 'zagreb', name: '札格雷布', hr: 'Zagreb', days: [1, 2], color: '#F2A93B', line: '電車、市場和滿街的糖霜愛心', map: [156.4, 70.1], label: 'r' },
+  { id: 'istria', name: '伊斯特拉半島', hr: 'Istra', days: [3, 4, 5, 6], color: '#E8799A', line: '彩色港口、山城與松露', map: [24.8, 127.5], label: 'r', pin: '羅維尼' },
+  { id: 'plitvice', name: '十六湖', hr: 'Plitvička jezera', days: [7, 8], color: '#5FB39B', line: '湖水一階一階往下流', map: [136.1, 143.3], label: 'r' },
+  { id: 'zadar', name: '扎達爾', hr: 'Zadar', days: [9, 10], color: '#F0906F', line: '海浪會彈琴的城市', map: [114.2, 203.1], label: 'l' },
+  { id: 'krka', name: '克爾卡與希貝尼克', hr: 'Krka i Šibenik', days: [11], color: '#6FA3DC', line: '搭船去看瀑布，睡在石頭城', map: [151.3, 233.4], label: 'l', pin: '希貝尼克' },
+  { id: 'split', name: '斯普利特', hr: 'Split', days: [12, 13], color: '#7F86D6', line: '住進羅馬皇帝的退休宅', map: [182.3, 251.3], label: 'r' },
+  { id: 'islands', name: '赫瓦爾與科爾丘拉', hr: 'Hvar i Korčula', days: [14, 15, 16, 17], color: '#A07FD0', line: '跳島、薰衣草與藍洞', map: [182.3, 277.8], label: 'l', pin: '赫瓦爾' },
+  { id: 'dubrovnik', name: '杜布羅夫尼克', hr: 'Dubrovnik', days: [18, 19, 20, 21], color: '#D9588A', line: '最後一站，繞城牆走一圈', map: [276.2, 319.6], label: 'l' }
 ];
 
 /* t 時間 / n 地點 / d 說明 / q 地圖搜尋字 */
