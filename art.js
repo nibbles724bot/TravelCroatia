@@ -81,11 +81,11 @@ const scene = id => `<svg class="scene" viewBox="0 0 400 180" preserveAspectRati
 
 const heroArt = () => `<svg class="hero-art" viewBox="0 0 400 190" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
   ${sun(58, 48, 22)}${cloud(250, 30)}${cloud(120, 52, .7)}<path d="M240 134q80-60 190 0Z" fill="#B4DFCB"/>${row(296, 130, [[24, 26, '#fff'], [24, 36, '#FFE3A3'], [24, 26, '#F9BCCB'], [24, 32, '#fff']])}
-  <path d="M0 130${'q10-6 20 0t20 0'.repeat(10)}V190H0Z" fill="#A9BDEE"/>
+  <path d="M-1600 130${'q10-6 20 0t20 0'.repeat(90)}V190H-1600Z" fill="#A9BDEE"/>
   <g class="bob"><g transform="translate(116 34) scale(1.02)">${kitty()}</g><path d="M232 138V62" stroke="${INK}" stroke-width="4"/>
   <path d="M234 64h46l-9 13 9 13h-46Z" fill="#fff" stroke="${INK}" stroke-width="2"/>${[0, 1].map(r => [0, 1, 2].map(i => (i + r) % 2 ? '' : `<rect x="${236 + i * 11}" y="${66 + r * 11}" width="11" height="11" fill="#EC5C92"/>`).join('')).join('')}
   <path d="M88 124h176l-24 38H112Z" fill="#EC5C92" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"/><path d="M100 138h152" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray=".1 11"/></g>
-  <path d="M0 154${'q10-6 20 0t20 0'.repeat(10)}V190H0Z" fill="#CDBFF2"/></svg>`;
+  <path d="M-1600 154${'q10-6 20 0t20 0'.repeat(90)}V190H-1600Z" fill="#CDBFF2"/></svg>`;
 
 const ICONS = {
   trip: '<path d="M12 20.5C5.5 15.8 3 12.6 3 8.9 3 6 5.2 4 7.6 4c1.900 0 3.500 1 4.400 2.700C12.900 5 14.500 4 16.400 4 18.800 4 21 6 21 8.900c0 3.700-2.500 6.900-9 11.600Z"/>',

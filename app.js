@@ -46,10 +46,14 @@ function trail(r) {
   pts.slice(1).forEach(([x, y], i) => { const [px, py] = pts[i]; d += `C${px} ${py + 60} ${x} ${y - 60} ${x} ${y}`; });
   const next = XS[r.days.at(-1) % 6], last = pts.at(-1);
   if (r.days.at(-1) < 21) d += `Q${last[0]} ${last[1] + 40} ${(last[0] + next) / 2} ${r.days.length * H}`;
-  return `<div class="trail"><svg viewBox="0 0 100 ${r.days.length * H}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}"/></svg>` +
-    r.days.map(n => {
+  // 寬螢幕改走橫向路線
+  const w = 100 / r.days.length, Y = i => i % 2 ? 100 : 60;
+  const wide = r.days.map((_, i) => { const x = (i + .5) * w, y = Y(i), px = i ? x - w : 0, py = i ? Y(i - 1) : 80; return `C${(px + x) / 2} ${py} ${(px + x) / 2} ${y} ${x} ${y}`; }).join('');
+  const lx = 100 - w / 2, ly = Y(r.days.length - 1), tail = r.days.at(-1) < 21 ? `C${(lx + 100) / 2} ${ly} ${(lx + 100) / 2} 80 100 80` : '';
+  return `<div class="trail" style="--n:${r.days.length}"><svg class="across" viewBox="0 0 100 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80${wide}${tail}"/></svg><svg class="down" viewBox="0 0 100 ${r.days.length * H}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}"/></svg>` +
+    r.days.map((n, i) => {
       const x = XS[(n - 1) % 6], done = state.done.includes(n);
-      return `<button class="stop${x > 50 ? ' flip' : ''}" style="--x:${x}%" data-day="${n}" aria-label="${L(`第 ${n} 天，`, `Day ${n}, `)}${T(DAYS[n - 1].title)}${done ? L('，已上糖霜', ', iced') : ''}">
+      return `<button class="stop${x > 50 ? ' flip' : ''}" style="--x:${x}%;--y:${Y(i)}px" data-day="${n}" aria-label="${L(`第 ${n} 天，`, `Day ${n}, `)}${T(DAYS[n - 1].title)}${done ? L('，已上糖霜', ', iced') : ''}">
         <span class="heart">${heart(n, done)}</span><span class="txt"><small>${fmt(dateOf(n))}</small><strong>${T(DAYS[n - 1].title)}</strong></span></button>`;
     }).join('') + '</div>';
 }
@@ -121,8 +125,9 @@ function render() {
   document.documentElement.lang = L('zh-Hant-TW', 'en');
   document.title = L('點點的克羅埃西亞 21 天', "Dotty's 21 days in Croatia");
   $('#tabs').setAttribute('aria-label', L('主選單', 'Main menu'));
+  view.dataset.tab = tab;
   view.innerHTML = PAGES[tab]();
-  $('#tabs').innerHTML = Object.entries(TABS).map(([k, n]) => `<a href="#${k}" ${k === tab ? 'aria-current="page"' : ''}>${icon(k)}${T(n)}</a>`).join('');
+  $('#tabs').innerHTML = `<span class="brand">${kittySvg()}${L('點點的克羅埃西亞', 'Dotty in Croatia')}</span>` + Object.entries(TABS).map(([k, n]) => `<a href="#${k}" ${k === tab ? 'aria-current="page"' : ''}>${icon(k)}${T(n)}</a>`).join('');
   total(); voices();
 }
 
@@ -134,9 +139,9 @@ function renderDay(n, pop) {
     <h2 id="sheet-title">${T(d.title)}</h2>
     <dl class="facts"><dt>${L('移動', 'Travel')}</dt><dd>${T(d.move)}</dd><dt>${L('過夜', 'Sleep')}</dt><dd>${T(d.stay)}</dd>${f ? `<dt>${L('門票', 'Ticket')}</dt><dd>${L(`成人 €${f.eur}（${f.note}）`, `Adult €${f.eur} (${f.note})`)}</dd>` : ''}</dl>
     <ol class="plan">${d.stops.map(s => `<li><time>${T(s.t)}</time><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.q)}" target="_blank" rel="noopener" aria-label="${T(s.n)}${L('，在 Google 地圖開啟', ', open in Google Maps')}">${T(s.n)}</a><p>${T(s.d)}</p></li>`).join('')}</ol>
-    <div class="extra"><h3>${L('今天吃這個', "Eat this today")}</h3><p>${T(d.eat)}</p></div><div class="extra"><h3>${L('點點提醒', "Dotty's tip")}</h3><p>${T(d.tip)}</p></div>
+    <div class="side"><div class="extra"><h3>${L('今天吃這個', "Eat this today")}</h3><p>${T(d.eat)}</p></div><div class="extra"><h3>${L('點點提醒', "Dotty's tip")}</h3><p>${T(d.tip)}</p></div>
     ${d.rain ? `<div class="extra"><h3>${L('天氣不好的話', "If the weather turns")}</h3><p>${T(d.rain)}</p></div>` : ''}
-    <div class="extra"><h3><label for="note">${L('我的筆記', 'My notes')}</label></h3><textarea id="note" placeholder="${L('訂房代號、想吃的店⋯⋯', 'Booking codes, places to eat…')}"></textarea></div></div></div>
+    <div class="extra"><h3><label for="note">${L('我的筆記', 'My notes')}</label></h3><textarea id="note" placeholder="${L('訂房代號、想吃的店⋯⋯', 'Booking codes, places to eat…')}"></textarea></div></div></div></div>
     <div class="bar"><button data-go="${n - 1}" ${n === 1 ? 'disabled' : ''}>${L('前一天', 'Prev')}</button><button class="ice" data-ice="${n}" aria-pressed="${done}">${done ? L('已上糖霜', 'Iced') : L('上糖霜', 'Ice this heart')}</button><button data-go="${n + 1}" ${n === 21 ? 'disabled' : ''}>${L('後一天', 'Next')}</button></div>`;
   $('#note').value = state.notes[n] || '';
   if (pop) $('.day-head > svg', sheet).classList.add('pop');
