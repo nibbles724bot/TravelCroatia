@@ -25,6 +25,12 @@ main:focus { outline: 0; }
 #tabs a[aria-current] { color: var(--red); }
 #tabs a[aria-current] svg { fill: #FBDDE1; }
 
+/* 語言切換 */
+.app { position: relative; }
+.lang { position: absolute; z-index: 2; top: calc(18px + env(safe-area-inset-top, 0px)); right: 16px; min-height: 44px; min-width: 52px; padding: 0 12px; border-radius: 16px; background: #fff; color: var(--red); font-size: 15px; }
+.page-head h1 { padding-right: 56px; text-wrap: balance; }
+:lang(en) h1, :lang(en) h2 { letter-spacing: -.01em; }
+
 /* 首頁 */
 .hero { background: var(--sky); padding-top: env(safe-area-inset-top, 0px); }
 .hero h1 { padding: 22px 20px 0; font-size: 31px; line-height: 1.25; }

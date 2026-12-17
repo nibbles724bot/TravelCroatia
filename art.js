@@ -10,19 +10,21 @@ const heart = (n, done) => `<svg viewBox="0 0 100 96" aria-hidden="true">
   `<path d="M17 30c0-8 5-13 11-13" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="5" stroke-linecap="round"/>`}
   <text x="50" y="53" text-anchor="middle" font-size="${done ? 28 : 34}" fill="#fff">${n}</text></svg>`;
 
-/* 點點：打領巾的大麥町。大麥町與領巾都來自克羅埃西亞 */
-const pup = () => `<g stroke="${INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
-  <path d="M74 92q18 2 17-16" fill="none" stroke-width="6"/>
-  <path d="M28 106c-4-24 6-42 22-42s26 18 22 42Z" fill="#fff"/>
-  <path d="M42 106V94M58 106V94" fill="none"/>
-  <ellipse cx="50" cy="39" rx="29" ry="26" fill="#fff"/>
-  <path d="M27 20C11 16 5 34 11 52c8 4 14-4 15-14Z" fill="${INK}"/><path d="M73 20c16-4 22 14 16 32-8 4-14-4-15-14Z" fill="${INK}"/>
-  <path d="M36 66q14 7 28 0l2 7q-16 7-32 0Z" fill="#D7263D"/><path d="M47 72l-6 18 10-3 8 4-5-19Z" fill="#D7263D"/></g>
-  <g fill="${INK}"><circle cx="39" cy="38" r="3.6"/><circle cx="61" cy="38" r="3.6"/><ellipse cx="50" cy="47" rx="5" ry="3.6"/>
-  <circle cx="47" cy="20" r="3.2"/><circle cx="57" cy="24" r="2.2"/><circle cx="34" cy="84" r="3.4"/><circle cx="66" cy="82" r="3"/><circle cx="64" cy="95" r="2.4"/><circle cx="36" cy="96" r="2.2"/></g>
-  <path d="M43 53q4 5 7 0 3 5 7 0" fill="none" stroke="${INK}" stroke-width="2.4" stroke-linecap="round"/>
-  <g fill="#F7A6A0"><circle cx="31" cy="47" r="4"/><circle cx="69" cy="47" r="4"/></g>`;
-const pupSvg = () => `<svg viewBox="0 0 100 110" aria-hidden="true">${pup()}</svg>`;
+/* 點點：打紅領巾的三花小貓。領巾源自克羅埃西亞 */
+const kitty = () => `<g stroke="#5B4038" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M68 98c16 4 25-6 21-17-2-6-10-4-8 2 2 5-5 8-13 5Z" fill="#F4A95B"/>
+  <path d="M31 104c-5-19 3-36 19-36s24 17 19 36q-19 5-38 0Z" fill="#FFFDF8"/>
+  <path d="M13 34C11 20 13 9 17 6c5-1 15 6 21 13Z" fill="#F4A95B"/><path d="M87 34c2-14 0-25-4-28-5-1-15 6-21 13Z" fill="#6B5049"/>
+  <path d="M50 15c25 0 41 13 41 31S75 75 50 75 9 64 9 46s16-31 41-31Z" fill="#FFFDF8"/></g>
+  <path d="M18 24C16 17 17 12 19 11c4 1 8 4 11 8ZM82 24c2-7 1-12-1-13-4 1-8 4-11 8Z" fill="#FFB9B5"/>
+  <path d="M42 16.500C24 18 10.500 29 10.200 45c12 1 29-9 31.800-28.500Z" fill="#F4A95B"/><path d="M60 16.700c17 2 29.500 12 29.800 27C78 44 63 34 60 16.700Z" fill="#6B5049"/>
+  <g fill="#3B2A28"><ellipse cx="31" cy="50" rx="5.600" ry="6.800"/><ellipse cx="69" cy="50" rx="5.600" ry="6.800"/></g>
+  <g fill="#fff"><circle cx="33" cy="47" r="2.400"/><circle cx="71" cy="47" r="2.400"/><circle cx="29" cy="53" r="1.200"/><circle cx="67" cy="53" r="1.200"/></g>
+  <g fill="#FFB9B5"><ellipse cx="21" cy="60" rx="5.500" ry="3.500"/><ellipse cx="79" cy="60" rx="5.500" ry="3.500"/></g>
+  <path d="M47 55.500h6q0 3.500-3 4-3-.5-3-4Z" fill="#F2837F"/>
+  <g fill="none" stroke="#5B4038" stroke-width="2" stroke-linecap="round"><path d="M44 61q3 4.500 6 0 3 4.500 6 0"/><path d="M12 53 3 51M12 58l-8 2M88 53l9-2M88 58l8 2" stroke-width="1.500"/><path d="M44 104v-8M56 104v-8"/></g>
+  <g fill="#D7263D" stroke="#9F1529" stroke-width="1.800" stroke-linejoin="round"><path d="M34 72q16 7 32 0l1 6q-17 7-34 0Z"/><path d="M48 80l-8 13 9-1 5 6 4-17Z"/></g><circle cx="50" cy="79" r="3.600" fill="#FFD04A"/>`;
+const kittySvg = () => `<svg viewBox="0 0 100 110" aria-hidden="true">${kitty()}</svg>`;
 
 const cloud = (x, y, s = 1) => `<path transform="translate(${x} ${y}) scale(${s})" d="M0 18a10 10 0 0 1 4-19 15 15 0 0 1 28-3 11 11 0 0 1 14 22Z" fill="#fff"/>`;
 const sun = (x, y, r = 18, c = '#FFD04A') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
@@ -80,7 +82,7 @@ const scene = id => `<svg class="scene" viewBox="0 0 400 180" preserveAspectRati
 const heroArt = () => `<svg class="hero-art" viewBox="0 0 400 190" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
   ${sun(58, 48, 22)}${cloud(250, 30)}${cloud(120, 52, .7)}<path d="M240 134q80-60 190 0Z" fill="#7DBE97"/>${row(296, 130, [[24, 26, '#fff'], [24, 36, '#F6CE6B'], [24, 26, '#F3A78B'], [24, 32, '#fff']])}
   <path d="M0 130${'q10-6 20 0t20 0'.repeat(10)}V190H0Z" fill="#2E9CC0"/>
-  <g class="bob"><g transform="translate(116 34) scale(1.02)">${pup()}</g><path d="M232 138V62" stroke="${INK}" stroke-width="4"/>
+  <g class="bob"><g transform="translate(116 34) scale(1.02)">${kitty()}</g><path d="M232 138V62" stroke="${INK}" stroke-width="4"/>
   <path d="M234 64h46l-9 13 9 13h-46Z" fill="#fff" stroke="${INK}" stroke-width="2"/>${[0, 1].map(r => [0, 1, 2].map(i => (i + r) % 2 ? '' : `<rect x="${236 + i * 11}" y="${66 + r * 11}" width="11" height="11" fill="#D7263D"/>`).join('')).join('')}
   <path d="M88 124h176l-24 38H112Z" fill="#D7263D" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"/><path d="M100 138h152" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray=".1 11"/></g>
   <path d="M0 154${'q10-6 20 0t20 0'.repeat(10)}V190H0Z" fill="#1F82A8"/></svg>`;
